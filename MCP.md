@@ -7,7 +7,8 @@ Einstufung erst nach einer Rückfrage im Chat.
 
 Alles auf dieser Seite erledigt der Verwalter im Admin unter **Chat › MCP-Server**.
 
-Umgekehrt ist MultiGPT seit 0.3.2 auch selbst **MCP-Server** unter `https://<hostname>/mcp/`: Andere
+Umgekehrt ist MultiGPT seit 0.3.2 auch selbst **MCP-Server** unter `https://<hostname>/mcp/`
+(Streamable HTTP; für ältere Clients zusätzlich HTTP+SSE unter `https://<hostname>/mcp/sse`): Andere
 Programme steuern es mit dem API-Key eines Kontos – siehe [API-Keys](API-Keys) und, für beide
 Richtungen mit n8n, [n8n](n8n).
 
@@ -125,6 +126,16 @@ Zusätzlich gelten die Rechte der Rolle (Schnittmenge). Auf der Seite des Server
 Abschnitt **„Modelle“**, welche Modelle ihn nutzen dürfen. Das Modell braucht außerdem das
 Häkchen „Werkzeuge“.
 
+## Werkzeuge nach Bedarf
+
+Große Server (n8n mit über 50 Werkzeugen) füllen mit ihren Beschreibungen den Kontext lokaler
+Modelle. Im Modus **Werkzeuge nach Bedarf** sieht das Modell nur einen Kern und sucht den Rest mit
+`find_tools`; kleine Server (bis 10 Werkzeuge, z. B. Home Assistant) gehen ganz mit. Die
+Einstufung oben gilt unverändert: Ist z. B. `intent__HassTurnOff` „ohne Rückfrage“ eingestuft,
+schaltet ein „Schalte im Schlafzimmer das Licht aus“ direkt; sonst kommt die Rückfrage. In der
+Ausgabe von `find_tools` stehen die Beschreibungen der Server gekürzt, einzeilig und ohne
+Markup. Einstellung und Kontextlänge: [Anbieter und Modelle](Anbieter-und-Modelle#werkzeuge-nach-bedarf-und-kontextlänge).
+
 ## Eingebaute Werkzeuge für die Indexierung
 
 Unabhängig von MCP-Servern bekommen werkzeugfähige Modelle für Konten mit passenden Rechten
@@ -143,7 +154,7 @@ Rückfrage hängt nur an der Registrierung, nicht an Text aus Dokumenten oder We
 
 ## MultiGPT als MCP-Server
 
-Siehe [API-Keys](API-Keys): Adresse `/mcp/`, Rechte (Scopes) je Key, Werkzeuge (`ask`,
+Siehe [API-Keys](API-Keys): Adresse `/mcp/` (für ältere Clients `/mcp/sse`), Rechte (Scopes) je Key, Werkzeuge (`ask`,
 Dokumente hochladen und durchsuchen, Läufe starten, überwachen und abbrechen, Dateien abholen,
 `create_pdf` u. a.), Sicherheit, Audit-Log. Beispiel-Workflows: [n8n](n8n).
 
