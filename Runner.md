@@ -255,8 +255,10 @@ von MultiGPT nehmen.
 
 ### Koppeln und als Dienst starten
 
-Den Befehl von der Seite **Runner** ausführen, danach die **Eingabe für `pair`** einfügen und
-mit Strg+D abschließen:
+Den Befehl von der Seite **Runner** ausführen. In einem Terminal fragt `pair` danach selbst
+nach **Token** (die Eingabe bleibt unsichtbar) und **öffentlichem Schlüssel des Servers**; bei einem
+falschen Wert fragt es bis zu dreimal erneut. Beide Werte stehen auf der Seite **Runner** nach
+„Token erzeugen“. Läuft `pair` ohne Terminal (Skript, Pipe), liest es stattdessen von stdin:
 
 ```sh
 ~/.local/bin/multigpt-runner pair --url https://mgpt.example \
@@ -272,7 +274,7 @@ Die Angaben im Beispiel sind **Platzhalter** – `mgpt.example` und `…` nicht 
 | `--images` | Arbeits-Image **mit Digest** (`registry/name@sha256:…`), das der Runner starten darf. Ein Tag allein wird abgelehnt. Mehrere Images durch Leerzeichen getrennt in Anführungszeichen. Den Wert gibt die Seite **Runner** vor; er steht auch in `runner-images.txt` des Releases (Zeile `multigpt-runner-work`). Wird als `MGPT_IMAGES` in die Unit geschrieben. |
 | `--ca-sha256` | Nur bei selbstsigniertem Zertifikat: SHA-256-Fingerprint (64 Hex-Zeichen) des Server-Zertifikats. Der Runner vertraut dann genau diesem Zertifikat. Bei einem normalen, öffentlich ausgestellten Zertifikat weglassen. Die Seite **Runner** trägt den Wert automatisch ein. Wird als `MGPT_CA_SHA256` geschrieben. |
 | `--no-start` | Optional: nur Dateien und Unit anlegen, den Dienst nicht starten (zum Beispiel erst `config.env` bearbeiten). Danach `systemctl --user daemon-reload && systemctl --user enable --now multigpt-runner`. |
-| Eingabe (stdin) | Zeile 1: Token (`mgrt_…`), Zeile 2: öffentlicher Schlüssel des Servers. Nach dem Befehl einfügen und mit Strg+D abschließen. Der Token steht so nie im Shell-Verlauf. |
+| Token und Schlüssel | **Im Terminal:** `pair` fragt nach beiden Werten (Token unsichtbar). **Ohne Terminal:** über stdin, Zeile 1 Token (`mgrt_…`), Zeile 2 öffentlicher Schlüssel des Servers, z. B. `printf '%s\n%s\n' "$TOKEN" "$KEY" \| multigpt-runner pair …`. In beiden Fällen steht der Token nie im Shell-Verlauf. |
 
 `pair` legt in `~/.config/multigpt-runner/` den Token (`token`, nur für dich lesbar) und den
 öffentlichen Schlüssel des Servers (`server.pub`, schreibgeschützt) ab, schreibt die User-Unit
