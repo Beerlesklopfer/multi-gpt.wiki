@@ -17,6 +17,7 @@
 - [Blätter und Dokumente (PDF)](Dokumente-erzeugen)
 - [Kosten und Budgets](Kosten-und-Budgets)
 - [mgpt-ctl (Verwaltungsbefehle)](mgpt-ctl)
+- [Backup, Update und Entfernen](Backup)
 
 **Dokumente (RAG)**
 
@@ -35,4 +36,4 @@
 **Projekt**
 
 - [Repository](https://github.com/Beerlesklopfer/multi-gpt)
-- [Website](https://beerlesklopfer.github.io/multi-gpt/)
+- [Website](https://multigpt.bernau.family/)

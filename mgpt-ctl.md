@@ -194,4 +194,5 @@ sudo systemctl start multi-gpt-worker
 | `sudo mgpt-ctl models set openai/gpt-oss-20b --load-priority 60` | Modell einstellen; außerdem `--pinned an|aus`, `--active an|aus`, `--provider` bei gleicher ID. |
 | `sudo mgpt-ctl budgets list` / `budgets set --role adult 50` | Monatsbudgets je Rolle bzw. Konto (`--user NAME`) in EUR; `aus` entfernt das Budget. |
 | `sudo mgpt-ctl sandbox_check` | Prüft die Sandbox für Berechnungen (wie „Sandbox testen“ im Admin). |
+| `sudo mgpt-ctl backup [--keep N] [--dir DIR] [--no-media]` | Datenbank, Medien und `.env` in ein Archiv sichern; Zurückspielen siehe [Backup](Backup). |
 | `sudo mgpt-ctl check --deploy` | Sicherheits-Checkliste für den Betrieb. |
