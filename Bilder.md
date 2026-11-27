@@ -89,7 +89,8 @@ Qualität und Größe sind dafür eine gute Näherung.
 
 Für einfache Änderungen braucht es kein Bildmodell: Das Werkzeug **`transform_image`**
 („Bildwerkzeuge“) bearbeitet ein Bild lokal auf dem Server, kostenlos und ohne Rückfrage. Jedes
-Chatmodell mit Werkzeugen kann es nutzen, etwa bei „Mach das Bild quadratisch und 1024 Pixel
+Chatmodell mit Werkzeugen kann es nutzen, sofern die Rolle das Recht „Bilder erzeugen und
+bearbeiten“ hat, etwa bei „Mach das Bild quadratisch und 1024 Pixel
 breit“ oder „Schreib unten ‚Alles Gute‘ drauf“.
 
 | Schritt | Was er tut |
