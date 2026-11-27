@@ -9,7 +9,7 @@ Diese Seite beschreibt, was das Paket einrichtet, wie man Hostname und Zertifika
 man Fehler findet. Alle Schlüssel der `.env` stehen unter [Konfiguration](Konfiguration).
 
 > **Stand:** umgesetzt seit Commit `d9c76a9`. Eine Testinstallation auf einem frischen Debian 13
-> steht noch aus. Die Auslieferung von Anhängen per X-Accel-Redirect ist ab der nächsten Version ab
+> steht noch aus. Die Auslieferung von Anhängen per X-Accel-Redirect ist seit 0.4.1 ab
 > Werk eingeschaltet (siehe unten).
 > Docker und die Entwicklung (`make dev`, `make run`) sind davon nicht betroffen: Dort liefert die
 > App ihre statischen Dateien selbst aus (WhiteNoise), ein nginx ist nicht nötig.
@@ -245,7 +245,7 @@ der Datei nginx (Header `X-Accel-Redirect` auf die interne `location /_protected
 (Bereichsanfragen). Die `location` erzeugt das Paket in `https.conf`. Dateien aus
 [Verzeichnisquellen](RAG-Verzeichnisquellen) liefert weiterhin Django aus.
 
-**Rechte (ab der nächsten Version):** nginx läuft als `www-data`. Das Paket legt die Gruppe
+**Rechte (seit 0.4.1):** nginx läuft als `www-data`. Das Paket legt die Gruppe
 `multi-gpt-media` an, nimmt `www-data` auf und gibt ihr Leserecht auf das Standardverzeichnis
 `/var/lib/multi-gpt/media` (setgid, neue Dateien erben die Gruppe). Bewusst nicht über die Gruppe
 `multi-gpt`: Sonst könnte nginx auch `/etc/multi-gpt/.env` lesen. `/var/lib/multi-gpt` bekommt nur
