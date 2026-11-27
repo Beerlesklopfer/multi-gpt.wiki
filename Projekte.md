@@ -84,12 +84,23 @@ sich das nicht.
 
 ## Teilen
 
-Projekte selbst lassen sich noch nicht teilen; das ist geplant (eine Freigabe des Projekts gilt
-dann für alle seine Chats). Einzelne Chats eines Projekts kannst du wie jeden Chat teilen (siehe
-[Chats teilen](Chats-teilen)). Die Empfänger finden den Chat unter **„Mit mir geteilt“** und sehen
-dein Projekt nicht: weder Namen noch Anweisungen noch die Projektzeile im Export. Die Anweisungen
-des Projekts gelten trotzdem für alle Antworten im Chat, auch wenn ein Empfänger schreibt, damit
-sich der Chat für alle gleich verhält.
+**Ganzes Projekt teilen:** Auf der Projektseite öffnet **„Teilen“** denselben Dialog wie bei
+Chats. Du wählst ein Konto oder eine Gruppe und die Rechte (Lesen ist immer dabei, dazu
+Schreiben, Bearbeiten, Löschen – wie bei [Chats teilen](Chats-teilen)).
+
+- Die Freigabe gilt für **alle Chats des Projekts, auch für später angelegte**.
+- **Einzelne Chats ausnehmen:** In der Chatansicht erscheint bei geteilten Projekten der
+  Schalter **„Nicht mit dem Projekt teilen“**. Angehakt bleibt dieser Chat privat (eine
+  eigene Freigabe des Chats gilt weiter).
+- **Empfänger** sehen das Projekt auf der Seite „Projekte“ unter **„Mit mir geteilt“**, die
+  Projektseite nur lesend (Name, Beschreibung, Anweisungen, Standardmodell, die Chats). Ändern,
+  archivieren, löschen und teilen kann nur, wer das Projekt angelegt hat. Mit **„Aus meiner
+  Liste entfernen“** blendet ein Empfänger das Projekt samt seiner Chats aus.
+- Antworten, die ein Empfänger auslöst, laufen über **sein** Konto und Budget, wie bei
+  geteilten Chats. Die Anweisungen des Projekts gelten für alle Antworten im Chat.
+
+**Einzelne Chats** eines Projekts kannst du weiterhin wie jeden Chat teilen. Empfänger eines
+einzeln geteilten Chats finden ihn unter **„Mit mir geteilt“** und sehen dein Projekt nicht.
 
 ## Export
 
