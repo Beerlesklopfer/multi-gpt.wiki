@@ -185,4 +185,5 @@ sudo systemctl start multi-gpt-worker
 | `sudo mgpt-ctl showmigrations` | Stand der Migrationen anzeigen. |
 | `sudo mgpt-ctl createsuperuser` | Verwalterkonto anlegen. |
 | `sudo mgpt-ctl changepassword <name>` | Passwort eines Kontos setzen. |
+| `sudo mgpt-ctl listusers` | Konten mit Rolle, Status und letzter Anmeldung auflisten (`--role adult`, `--active`/`--inactive`, `--format csv`); ohne Passwörter und E-Mail-Adressen. |
 | `sudo mgpt-ctl check --deploy` | Sicherheits-Checkliste für den Betrieb. |
