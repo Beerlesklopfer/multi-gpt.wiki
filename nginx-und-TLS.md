@@ -9,7 +9,8 @@ Diese Seite beschreibt, was das Paket einrichtet, wie man Hostname und Zertifika
 man Fehler findet. Alle Schlüssel der `.env` stehen unter [Konfiguration](Konfiguration).
 
 > **Stand:** umgesetzt seit Commit `d9c76a9`. Eine Testinstallation auf einem frischen Debian 13
-> steht noch aus. Offen ist die Auslieferung von Dokumenten per X-Accel-Redirect (siehe unten).
+> steht noch aus. Die Auslieferung von Anhängen per X-Accel-Redirect ist ab der nächsten Version ab
+> Werk eingeschaltet (siehe unten).
 > Docker und die Entwicklung (`make dev`, `make run`) sind davon nicht betroffen: Dort liefert die
 > App ihre statischen Dateien selbst aus (WhiteNoise), ein nginx ist nicht nötig.
 
@@ -235,18 +236,29 @@ sudo dpkg-reconfigure multi-gpt
 Läuft nginx bei der Installation nicht, meldet das postinst
 „nginx läuft nicht – starten mit: sudo systemctl start nginx“.
 
-## Dokument-Downloads per X-Accel-Redirect (offen)
+## Anhänge und Dokumente per X-Accel-Redirect
 
-Mit `USE_X_ACCEL_REDIRECT=True` in `/etc/multi-gpt/.env` prüft Django beim Download eines
-hochgeladenen Dokuments die Rechte und überlässt die Auslieferung der Datei nginx (Header
-`X-Accel-Redirect` auf die interne `location /_protected/media/`, die auf `MEDIA_ROOT` zeigt). Die
-`location` erzeugt das Paket in `https.conf`. Dateien aus [Verzeichnisquellen](RAG-Verzeichnisquellen)
-liefert weiterhin Django aus. Standard: aus.
+Mit `USE_X_ACCEL_REDIRECT=True` in `/etc/multi-gpt/.env` prüft Django beim Abruf eines Anhangs
+(Bild, Audio, PDF) oder eines hochgeladenen Dokuments die Rechte und überlässt die Auslieferung
+der Datei nginx (Header `X-Accel-Redirect` auf die interne `location /_protected/media/`, die auf
+`MEDIA_ROOT` zeigt). Vorteile: gunicorn bleibt frei, und Audio lässt sich vorspulen
+(Bereichsanfragen). Die `location` erzeugt das Paket in `https.conf`. Dateien aus
+[Verzeichnisquellen](RAG-Verzeichnisquellen) liefert weiterhin Django aus.
 
-> **Offen:** nginx läuft als `www-data` und braucht Leserecht auf `MEDIA_ROOT`. Das Paket legt
-> `/var/lib/multi-gpt` und `/var/lib/multi-gpt/media` aber mit `0750` für `multi-gpt:multi-gpt` an –
-> `www-data` kann die Dateien dort nicht lesen. Eine Lösung im Paket gibt es noch nicht. Den
-> Schalter deshalb vorerst **nicht** einschalten; ohne ihn liefert gunicorn die Dateien aus.
+**Rechte (ab der nächsten Version):** nginx läuft als `www-data`. Das Paket legt die Gruppe
+`multi-gpt-media` an, nimmt `www-data` auf und gibt ihr Leserecht auf das Standardverzeichnis
+`/var/lib/multi-gpt/media` (setgid, neue Dateien erben die Gruppe). Bewusst nicht über die Gruppe
+`multi-gpt`: Sonst könnte nginx auch `/etc/multi-gpt/.env` lesen. `/var/lib/multi-gpt` bekommt nur
+das Durchgangsrecht (`o+x`), auflisten lässt es sich nicht.
+
+- **Neue Installationen:** `USE_X_ACCEL_REDIRECT=True` steht schon in der `.env`.
+- **Bestehende Installationen:** nach dem Update `USE_X_ACCEL_REDIRECT=True` in
+  `/etc/multi-gpt/.env` setzen und `sudo systemctl restart multi-gpt` – aber nur, wenn
+  `MEDIA_ROOT` das Standardverzeichnis ist.
+- **Eigenes `MEDIA_ROOT`** (Symlink, NAS-Freigabe): Das Paket ändert dort keine Rechte. Entweder
+  `www-data` selbst Leserecht geben oder den Schalter aus lassen; sonst antwortet nginx mit 403.
+
+Prüfen: `sudo -u www-data test -r <eine Datei unter MEDIA_ROOT> && echo lesbar`.
 
 ## Ohne nginx: `MULTI_GPT_SKIP_NGINX` (Docker)
 

@@ -85,6 +85,33 @@ Die Qualität „automatisch“ (`image:auto`) fällt auf `image` zurück. OpenA
 Modelle eigentlich nach Tokens ab (Text und Bild) und meldet sie in der Antwort; Stückpreise je
 Qualität und Größe sind dafür eine gute Näherung.
 
+## Bilder ohne Bildmodell bearbeiten (Bildwerkzeuge)
+
+Für einfache Änderungen braucht es kein Bildmodell: Das Werkzeug **`transform_image`**
+(„Bildwerkzeuge“) bearbeitet ein Bild lokal auf dem Server, kostenlos und ohne Rückfrage. Jedes
+Chatmodell mit Werkzeugen kann es nutzen, etwa bei „Mach das Bild quadratisch und 1024 Pixel
+breit“ oder „Schreib unten ‚Alles Gute‘ drauf“.
+
+| Schritt | Was er tut |
+|---|---|
+| Zuschneiden | auf Pixel oder ein Seitenverhältnis (1:1, 16:9 …), mittig oder an einer Kante |
+| Größe ändern | Breite und/oder Höhe; einpassen, füllen (mit Zuschnitt) oder strecken |
+| Drehen, Spiegeln | 90er-Schritte verlustfrei, schräge Winkel mit transparenten oder farbigen Ecken |
+| Rand, Leinwand | auf eine Größe oder ein Seitenverhältnis bringen, Rand in einer Farbe |
+| Hintergrund | transparente Flächen mit einer Farbe füllen |
+| Graustufen | Schwarz-Weiß |
+| Text | Text oben, unten, mittig oder an einer Stelle, mit Umriss für bessere Lesbarkeit |
+| Collage | bis zu neun Bilder im Raster |
+| Format | PNG, JPEG oder WebP |
+
+- Bearbeitet werden Bilder aus Chats, die das Konto lesen darf: ohne Angabe die Bilder der letzten
+  Frage bzw. das zuletzt erzeugte Bild. Vektorgrafiken (SVG) nicht.
+- Das Ergebnis ist ein **neues** Bild unter der Antwort; das Original bleibt unverändert.
+- Inhaltliche Änderungen („mach den Himmel blau“) gehen weiterhin über ein Bildmodell
+  (`edit_image` bzw. Modus „Bild“).
+- Über den [MCP-Server](MCP) heißt das Werkzeug ebenfalls `transform_image` (Recht „Werkzeuge
+  ausführen“); das Ergebnis kommt dort direkt als Bild zurück.
+
 ## Datenschutz und Sicherheit
 
 - Die Bildbeschreibung geht nur an den Anbieter des Bildmodells, das Bild nie an das Chatmodell.
