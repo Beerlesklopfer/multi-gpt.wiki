@@ -186,4 +186,12 @@ sudo systemctl start multi-gpt-worker
 | `sudo mgpt-ctl createsuperuser` | Verwalterkonto anlegen. |
 | `sudo mgpt-ctl changepassword <name>` | Passwort eines Kontos setzen. |
 | `sudo mgpt-ctl listusers` | Konten mit Rolle, Status und letzter Anmeldung auflisten (`--role adult`, `--active`/`--inactive`, `--format csv`); ohne Passwörter und E-Mail-Adressen. |
+| `sudo mgpt-ctl prices list` | Aktuelle Preise der Cloud-Modelle (`--all`: auch lokale). |
+| `sudo mgpt-ctl prices suggest [MODELL …] [--apply]` | Preise aus der LiteLLM-Preisliste; ohne `--apply` nur Vorschau, mit `--apply` je geändertem Modell eine neue Preisversion ab jetzt. Frühere Buchungen bleiben. |
+| `sudo mgpt-ctl providers list` | Anbieter mit Modellverwaltung, Speicherbudget, Reserve und Online-Prüfung. |
+| `sudo mgpt-ctl providers set Eliezer --manage-models an --vram-budget 24 --vram-reserve 2` | Anbieter einstellen; außerdem `--check-status an|aus`, `--active an|aus`. |
+| `sudo mgpt-ctl models list [--provider NAME]` | Modelle mit Priorität und „angeheftet“. |
+| `sudo mgpt-ctl models set openai/gpt-oss-20b --load-priority 60` | Modell einstellen; außerdem `--pinned an|aus`, `--active an|aus`, `--provider` bei gleicher ID. |
+| `sudo mgpt-ctl budgets list` / `budgets set --role adult 50` | Monatsbudgets je Rolle bzw. Konto (`--user NAME`) in EUR; `aus` entfernt das Budget. |
+| `sudo mgpt-ctl sandbox_check` | Prüft die Sandbox für Berechnungen (wie „Sandbox testen“ im Admin). |
 | `sudo mgpt-ctl check --deploy` | Sicherheits-Checkliste für den Betrieb. |
